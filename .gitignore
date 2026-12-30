@@ -1,0 +1,30 @@
+# Rust
+/target/
+/dist/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+*.egg-info/
+
+# Models & local runtime data
+models/
+*.tzf
+*.tzf.gz
+*.onnx
+*.onnx.gz
+*.tpar
+*.tpar.gz
+*.bin.gz
+history.json
+*.part
+*.tmp
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+graphify-out/
+.agents/

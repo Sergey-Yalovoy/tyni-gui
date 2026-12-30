@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=tyni-gui
+GenericName=Voice Dictation
+Comment=Lightweight local speech-to-text powered by tinyasr
+Exec=%h/.local/bin/tyni-gui
+Icon=io.github.tyni_gui
+Terminal=false
+Categories=AudioVideo;Audio;Accessibility;
+StartupNotify=false
+X-GNOME-Autostart-enabled=false

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.tyni_gui</id>
+  <name>tyni-gui</name>
+  <summary>Local voice dictation, live subtitles, and offline transcription</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="io.github.tyni_gui">
+    <name>tyni-gui Contributors</name>
+  </developer>
+  <description>
+    <p>
+      tyni-gui is a lightweight local speech-to-text desktop suite for Ubuntu
+      GNOME on Wayland powered by quantized INT4 Zipformer2 models (tinyasr).
+    </p>
+    <ul>
+      <li>Two-step Popup dictation and direct Instant dictation via IBus with clipboard fallback.</li>
+      <li>Live Subtitles window capturing system audio, microphone, or both via PipeWire.</li>
+      <li>Offline audio and video file transcription queue with SSE progress and TXT/SRT/VTT/JSON export.</li>
+      <li>Optional offline auto-translation (Argos Translate), speaker diarization (sherpa-onnx), and LLM post-polishing (vLLM / Ollama).</li>
+      <li>OpenAI-compatible local HTTP and WebSocket server (tynid).</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.tyni_gui.desktop</launchable>
+  <url type="homepage">https://github.com/dkaraush/tinyasr</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-30">
+      <description>
+        <p>Initial Debian package release with dictation, live subtitles, offline transcription, translation, diarization, and OpenAI-compatible API.</p>
+      </description>
+    </release>
+  </releases>
+</component>

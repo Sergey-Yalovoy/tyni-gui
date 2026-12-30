@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tyni-gui"
+version = "0.1.0"
+description = "Lightweight local speech-to-text desktop suite for Ubuntu GNOME Wayland powered by tinyasr"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+requires-python = ">=3.11"
+dependencies = [
+    "PyGObject",
+    "requests",
+    "numpy",
+]
+
+[project.urls]
+Homepage = "https://github.com/dkaraush/tinyasr"
+
+[project.scripts]
+tyni-gui = "tyni_gui.__main__:main"
+tyni-ibus-engine = "tyni_gui.insertion.ibus_engine:main"
+
+[tool.setuptools]
+package-dir = { "" = "python" }
+
+[tool.setuptools.packages.find]
+where = ["python"]
+include = ["tyni_gui*"]
