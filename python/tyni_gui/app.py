@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+from pathlib import Path
 import signal
 import subprocess
 import sys
@@ -174,7 +175,11 @@ class TyniApp(Adw.Application):
             return
         if self._ibus_proc is not None and self._ibus_proc.poll() is None:
             return
+        python_root = str(Path(__file__).resolve().parents[1])
         env = os.environ.copy()
+        existing_pp = env.get("PYTHONPATH", "")
+        if python_root not in existing_pp.split(os.pathsep):
+            env["PYTHONPATH"] = f"{python_root}{os.pathsep}{existing_pp}" if existing_pp else python_root
         try:
             self._ibus_proc = subprocess.Popen(
                 [sys.executable, "-m", "tyni_gui.insertion.ibus_engine"],

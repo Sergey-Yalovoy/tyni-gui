@@ -12,12 +12,15 @@ import unittest
 import wave
 from datetime import datetime
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from tyni_gui import app as app_mod
+from tyni_gui.app import TyniApp
 from tyni_gui.audio import CHUNK_SAMPLES
 from tyni_gui.audio_recorder import SubtitlesAudioRecorder, make_recording_path
 from tyni_gui.buffer_controller import BufferState
@@ -546,6 +549,32 @@ class AuditFixTests(unittest.TestCase):
             self.assertTrue(q.update_result_content(item.item_id, "edited"))
             self.assertEqual(item.result_content, "edited")
             self.assertFalse(q.update_result_content("missing", "x"))
+
+    def test_start_ibus_engine_prepends_python_root_to_pythonpath(self) -> None:
+        expected_root = str(Path(app_mod.__file__).resolve().parents[1])
+        fake_proc = mock.MagicMock()
+        fake_proc.pid = 1234
+        fake_proc.poll.return_value = None
+
+        cases = [
+            ({}, expected_root),
+            ({"PYTHONPATH": "/custom/dir"}, f"{expected_root}{os.pathsep}/custom/dir"),
+            (
+                {"PYTHONPATH": f"/custom/dir{os.pathsep}{expected_root}"},
+                f"/custom/dir{os.pathsep}{expected_root}",
+            ),
+        ]
+        for base_env, expected_pp in cases:
+            with self.subTest(base_env=base_env):
+                dummy = SimpleNamespace(_cfg=AppConfig(), _ibus_proc=None)
+                with (
+                    mock.patch.dict(os.environ, base_env, clear=True),
+                    mock.patch("tyni_gui.app.subprocess.Popen", return_value=fake_proc) as popen_mock,
+                ):
+                    TyniApp._start_ibus_engine(dummy)
+                self.assertEqual(popen_mock.call_count, 1)
+                passed_env = popen_mock.call_args.kwargs["env"]
+                self.assertEqual(passed_env["PYTHONPATH"], expected_pp)
 
 
 if __name__ == "__main__":
