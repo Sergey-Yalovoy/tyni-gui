@@ -15,6 +15,25 @@
 - **Настройки и история** — окно параметров (`Adw.PreferencesWindow`), привязанное к `~/.config/tyni-gui/config.toml`, и полный просмотрщик истории с поиском, копированием и удалением записей.
 - **OpenAI-совместимый HTTP + WebSocket сервер (`tynid`)** — `127.0.0.1:8765`, опциональная Bearer-аутентификация, `POST /v1/audio/transcriptions`, `POST /v1/audio/transcriptions/stream` (SSE) и `GET /ws/stream`.
 
+## Скриншоты
+
+| Popup-диктовка | Живые субтитры (оба канала + перевод) |
+| --- | --- |
+| ![Popup-диктовка](./screenshots/popup-dictation.png) | ![Живые субтитры](./screenshots/live-subtitles.png) |
+
+![Офлайн-транскрибация файлов](./screenshots/offline-transcribe.png)
+
+<details>
+<summary>Настройки и история диктовок</summary>
+
+| Настройки | История диктовок |
+| --- | --- |
+| ![Настройки](./screenshots/settings.png) | ![История диктовок](./screenshots/history.png) |
+
+</details>
+
+Подробные пользовательские сценарии и готовые фрагменты `config.toml` — в [SCENARIOS.ru.md](./SCENARIOS.ru.md).
+
 ## Быстрый старт
 
 ```bash
@@ -245,4 +264,4 @@ source "$HOME/.cargo/env" && cargo test --workspace --offline
 python3 -m unittest discover -s python/tests -v
 ```
 
-Подробная архитектура описана в [DESIGN.md](./DESIGN.md), журнал прогресса — в [PLAN.md](./PLAN.md), диагностика типовых проблем — в [TROUBLESHOOTING.ru.md](./TROUBLESHOOTING.ru.md) (English: [README.md](../README.md), [TROUBLESHOOTING.md](./TROUBLESHOOTING.md)).
+Подробная архитектура описана в [DESIGN.md](./DESIGN.md), пользовательские сценарии — в [SCENARIOS.ru.md](./SCENARIOS.ru.md) ([English](./SCENARIOS.md)), журнал прогресса — в [PLAN.md](./PLAN.md), диагностика типовых проблем — в [TROUBLESHOOTING.ru.md](./TROUBLESHOOTING.ru.md) (English: [README.md](../README.md), [TROUBLESHOOTING.md](./TROUBLESHOOTING.md)).

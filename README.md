@@ -15,6 +15,25 @@ Local voice dictation, live subtitles, offline file transcription, and an OpenAI
 - **Settings & History** — preferences window (`Adw.PreferencesWindow`) bound to `~/.config/tyni-gui/config.toml`, plus a full history viewer with search, copy, and delete.
 - **OpenAI-Compatible HTTP + WebSocket Server (`tynid`)** — `127.0.0.1:8765`, optional Bearer authentication, `POST /v1/audio/transcriptions`, `POST /v1/audio/transcriptions/stream` (SSE), and `GET /ws/stream`.
 
+## Screenshots
+
+| Popup Dictation | Live Subtitles (Dual Channel + Translation) |
+| --- | --- |
+| ![Popup Dictation](docs/screenshots/popup-dictation.png) | ![Live Subtitles](docs/screenshots/live-subtitles.png) |
+
+![Offline File Transcription](docs/screenshots/offline-transcribe.png)
+
+<details>
+<summary>Settings &amp; Dictation History</summary>
+
+| Settings | Dictation History |
+| --- | --- |
+| ![Settings](docs/screenshots/settings.png) | ![Dictation History](docs/screenshots/history.png) |
+
+</details>
+
+See [docs/SCENARIOS.md](docs/SCENARIOS.md) for practical workflows and ready-to-copy `config.toml` recipes.
+
 ## Quick Start
 
 ```bash
@@ -246,6 +265,7 @@ python3 -m unittest discover -s python/tests -v
 ```
 
 - Architecture: [docs/DESIGN.md](docs/DESIGN.md)
+- User Scenarios & Config Recipes: [docs/SCENARIOS.md](docs/SCENARIOS.md) ([Русский](docs/SCENARIOS.ru.md))
 - Implementation Plan & Progress: [docs/PLAN.md](docs/PLAN.md)
 - Troubleshooting: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) ([Русский](docs/TROUBLESHOOTING.ru.md))
 - Russian README: [docs/README.ru.md](docs/README.ru.md)

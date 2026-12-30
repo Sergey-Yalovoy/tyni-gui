@@ -184,8 +184,12 @@ tyni-gui/
 │   ├── DESIGN.md
 │   ├── PLAN.md
 │   ├── README.ru.md
+│   ├── RELEASE_v0.1.0.md
+│   ├── SCENARIOS.md
+│   ├── SCENARIOS.ru.md
 │   ├── TROUBLESHOOTING.md
-│   └── TROUBLESHOOTING.ru.md
+│   ├── TROUBLESHOOTING.ru.md
+│   └── screenshots/
 ├── crates/
 │   ├── tyni-core/src/{lib,config,models,format,engine,stream_lid,audio_decode}.rs
 │   ├── tynid/src/main.rs
